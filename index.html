@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Anh Yêu Em</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #1a0a12 0%, #0a0508 70%);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .love-text {
+      position: absolute;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #ff9ec4;
+      text-shadow: 
+        0 0 10px #ff4d8d,
+        0 0 20px #ff4d8d,
+        0 0 40px #ff1a6b;
+      z-index: 10;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Nhiều chữ anh yêu em nhỏ */
+    .t1  { font-size: clamp(16px, 3.8vw, 26px); top: 3%;  animation: run 11s linear infinite; }
+    .t2  { font-size: clamp(18px, 4.2vw, 30px); top: 9%;  animation: run 9s linear infinite; animation-delay: -2s; color: #ffb3d1; }
+    .t3  { font-size: clamp(15px, 3.6vw, 24px); top: 15%; animation: run 13s linear infinite; animation-delay: -4s; }
+    .t4  { font-size: clamp(19px, 4.5vw, 32px); top: 21%; animation: run 8s linear infinite; animation-delay: -1s; color: #ff8ec4; }
+    .t5  { font-size: clamp(16px, 3.9vw, 27px); top: 27%; animation: run 12s linear infinite; animation-delay: -6s; }
+    .t6  { font-size: clamp(17px, 4vw, 28px); top: 33%; animation: run 10s linear infinite; animation-delay: -3.5s; color: #ffc0d8; }
+
+    .t7  { font-size: clamp(16px, 3.8vw, 26px); top: 67%; animation: run 9.5s linear infinite; animation-delay: -1.8s; }
+    .t8  { font-size: clamp(19px, 4.4vw, 31px); top: 73%; animation: run 11s linear infinite; animation-delay: -5s; color: #ff9ec4; }
+    .t9  { font-size: clamp(15px, 3.5vw, 24px); top: 79%; animation: run 14s linear infinite; animation-delay: -2.5s; }
+    .t10 { font-size: clamp(18px, 4.2vw, 29px); top: 85%; animation: run 8.5s linear infinite; animation-delay: -7s; color: #ffb3d1; }
+    .t11 { font-size: clamp(16px, 3.8vw, 26px); top: 91%; animation: run 12.5s linear infinite; animation-delay: -0.8s; }
+    .t12 { font-size: clamp(17px, 4vw, 28px); top: 96%; animation: run 10.5s linear infinite; animation-delay: -4.2s; color: #ff8ec4; }
+
+    /* ===== 2 DÒNG CHỮ CỰC LỚN Ở GIỮA ===== */
+    .big1 {
+      font-size: clamp(28px, 8vw, 62px);
+      top: 42%;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ff6b9d;
+      text-shadow: 
+        0 0 12px #ff1a6b,
+        0 0 28px #ff1a6b,
+        0 0 50px #ff0066;
+      z-index: 25;
+      animation: runBig 11s linear infinite;
+    }
+
+    .big2 {
+      font-size: clamp(30px, 8.5vw, 66px);
+      top: 54%;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #ff4d94;
+      text-shadow: 
+        0 0 15px #ff1a6b,
+        0 0 35px #ff1a6b,
+        0 0 60px #ff0066,
+        0 0 90px #ff0066;
+      z-index: 25;
+      animation: runBig 9.5s linear infinite;
+      animation-delay: -4s;
+    }
+
+    @keyframes run {
+      0%   { transform: translateX(110vw); }
+      100% { transform: translateX(-130%); }
+    }
+
+    @keyframes runBig {
+      0%   { transform: translateX(110vw) translateY(-50%); }
+      100% { transform: translateX(-145%) translateY(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="c"></canvas>
+
+  <!-- Nhiều chữ anh yêu em -->
+  <div class="love-text t1">anh yêu em💗</div>
+  <div class="love-text t2">anh yêu em🖕🏻</div>
+  <div class="love-text t3">anh yêu em💗</div>
+  <div class="love-text t4">anh yêu em💗</div>
+  <div class="love-text t5">anh yêu em💗</div>
+  <div class="love-text t6">anh yêu em🖕🏻</div>
+  <div class="love-text t7">anh yêu em💗</div>
+  <div class="love-text t8">anh yêu em💗</div>
+  <div class="love-text t9">anh yêu em🖕🏻</div>
+  <div class="love-text t10">anh yêu em💗</div>
+  <div class="love-text t11">anh yêu em💗</div>
+  <div class="love-text t12">anh yêu em💗</div>
+
+  <!-- 2 dòng chữ cực lớn ở giữa -->
+  <div class="love-text big1">Tóm lại là…</div>
+  <div class="love-text big2">Bo cực kỳ yêu Sô💗🖕🏻 </div>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    let w, h, dots = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      createHeart();
+    }
+
+    function heartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
+    }
+
+    function createHeart() {
+      dots = [];
+      const scale = Math.min(w, h) * 0.018;
+      const centerX = w / 2;
+      const centerY = h / 2 - h * 0.03;
+
+      for (let layer = 0; layer < 4; layer++) {
+        const count = 90 + layer * 30;
+        const layerScale = scale * (1 - layer * 0.08);
+        const alpha = 1 - layer * 0.18;
+
+        for (let i = 0; i < count; i++) {
+          const t = (i / count) * Math.PI * 2;
+          const p = heartPoint(t, layerScale);
+          const noise = (Math.random() - 0.5) * 4;
+
+          dots.push({
+            x: centerX + p.x + noise,
+            y: centerY + p.y + noise,
+            r: 1.8 + Math.random() * 2.2 - layer * 0.3,
+            baseR: 1.8 + Math.random() * 2.2,
+            alpha: alpha * (0.7 + Math.random() * 0.3),
+            twinkle: Math.random() * Math.PI * 2,
+            speed: 0.02 + Math.random() * 0.03
+          });
+        }
+      }
+
+      for (let i = 0; i < 120; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const radius = Math.random() * 0.7;
+        const p = heartPoint(t, scale * radius);
+
+        dots.push({
+          x: centerX + p.x,
+          y: centerY + p.y,
+          r: 1.2 + Math.random() * 1.5,
+          baseR: 1.2 + Math.random() * 1.5,
+          alpha: 0.4 + Math.random() * 0.4,
+          twinkle: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.025
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let d of dots) {
+        d.twinkle += d.speed;
+        const pulse = 0.7 + Math.sin(d.twinkle) * 0.3;
+        const r = d.baseR * pulse;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 105, 180, ${d.alpha * pulse})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, r * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 80, 160, ${d.alpha * 0.15 * pulse})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
